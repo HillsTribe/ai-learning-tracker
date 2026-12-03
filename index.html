@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="AI Learning Tracker — personal CS & AI automation academy" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>AI Learning Tracker</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top bar (mobile) -->
+  <header class="topbar" role="banner">
+    <button id="menuBtn" class="icon-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <h1 class="brand">AI Learning Tracker</h1>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <!-- Sidebar / mobile drawer -->
+  <nav id="sidebar" class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-head">
+      <span class="brand">AI Learning Tracker</span>
+      <button id="closeMenu" class="icon-btn" aria-label="Close navigation">✕</button>
+    </div>
+    <ul class="nav-list" role="list">
+      <li><button class="nav-item" data-view="dashboard">Dashboard</button></li>
+      <li><button class="nav-item" data-view="roadmap">Learning Roadmap</button></li>
+      <li><button class="nav-item" data-view="lesson">Today's Lesson</button></li>
+      <li><button class="nav-item" data-view="practice">Practice &amp; Challenges</button></li>
+      <li><button class="nav-item" data-view="projects">Projects</button></li>
+      <li><button class="nav-item" data-view="library">Knowledge Library</button></li>
+      <li><button class="nav-item" data-view="lab">AI &amp; Automation Lab</button></li>
+      <li><button class="nav-item" data-view="reports">Reports</button></li>
+      <li><button class="nav-item" data-view="stats">Statistics</button></li>
+      <li><button class="nav-item" data-view="settings">Settings</button></li>
+    </ul>
+    <div class="sidebar-foot">
+      <label class="theme-toggle">
+        <input type="checkbox" id="themeSwitch" />
+        <span>Dark theme</span>
+      </label>
+    </div>
+  </nav>
+  <div id="overlay" class="overlay" hidden></div>
+
+  <!-- Main content -->
+  <main id="main" class="main" role="main" tabindex="-1">
+    <!-- Views are rendered by app.js -->
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="bottomnav" aria-label="Quick navigation">
+    <button class="bn-item" data-view="dashboard" aria-label="Dashboard">■</button>
+    <button class="bn-item" data-view="lesson" aria-label="Lesson">▶</button>
+    <button class="bn-item" data-view="roadmap" aria-label="Roadmap">≡</button>
+    <button class="bn-item" data-view="stats" aria-label="Statistics">▦</button>
+    <button class="bn-item" data-view="settings" aria-label="Settings">⚙</button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Confirm dialog -->
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMsg"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost">Cancel</button>
+        <button value="ok" class="btn btn-danger" id="confirmOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
